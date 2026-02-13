@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Valentine 💎</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    background: linear-gradient(-45deg,#ffdde1,#ee9ca7,#d4fc79,#96e6a1);
+    background-size:400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ⭐ Stars */
+.star{
+    position:absolute;
+    color:white;
+    font-size:14px;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* ☁ Clouds */
+.cloud{
+    position:absolute;
+    background:white;
+    width:120px;
+    height:60px;
+    border-radius:50px;
+    opacity:0.8;
+    animation: cloudMove 40s linear infinite;
+}
+.cloud:before, .cloud:after{
+    content:"";
+    position:absolute;
+    background:white;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    top:-40px;
+}
+.cloud:before{ left:10px; }
+.cloud:after{ right:10px; }
+
+@keyframes cloudMove{
+    from{ transform:translateX(-200px);}
+    to{ transform:translateX(120vw);}
+}
+
+/* 💕 Floating hearts first page */
+.firstHeart{
+    position:absolute;
+    font-size:20px;
+    animation: floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+    from{ transform:translateY(110vh);}
+    to{ transform:translateY(-10vh);}
+}
+
+/* Start Screen */
+.startScreen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:26px;
+    z-index:1000;
+    cursor:pointer;
+}
+
+/* Proposal Box */
+.box{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:400px;
+    display:none;
+    transition:opacity 1s ease;
+}
+
+.question{
+    font-family:'Great Vibes', cursive;
+    font-size:30px;
+    color:#d63384;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:linear-gradient(45deg,#ff69b4,#ff1493);
+    color:white;
+}
+
+#noBtn{
+    background:#ffc0cb;
+    color:white;
+}
+
+/* Love Page */
+.lovePage{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 2s ease;
+}
+
+.lovePage.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* Romantic Photo */
+.lovePage img{
+    width:90%;
+    max-width:350px;
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    animation: zoomRomantic 8s infinite alternate ease-in-out;
+    z-index:5;
+}
+@keyframes zoomRomantic{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+/* 🔥 DARKER LOVE TEXT */
+.loveText{
+    margin-top:20px;
+    font-family:'Great Vibes', cursive;
+    font-size:50px;
+    color:#8B004F;   /* darker pink */
+    text-shadow:0 0 25px rgba(0,0,0,0.4);
+    z-index:5;
+    text-align:center;
+}
+
+/* Floating Elements */
+.petal,.balloon,.sparkle,.ring,.firework{
+    position:absolute;
+}
+
+.petal{
+    font-size:25px;
+    animation: fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+.balloon{
+    font-size:30px;
+    animation: floatUp 10s linear infinite;
+}
+
+.sparkle{
+    font-size:20px;
+    animation:sparkle 2s infinite alternate;
+}
+@keyframes sparkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+.ring{
+    font-size:60px;
+    top:20%;
+    animation:ringPop 2s ease forwards;
+}
+@keyframes ringPop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+.firework{
+    font-size:30px;
+    animation:explode 1.5s ease-out forwards;
+}
+@keyframes explode{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(2);opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="startScreen" id="startScreen">
+    Tap to Start 💕
+</div>
+
+<div class="box" id="proposalBox">
+    <div class="question">Will you be my valentine, Baby? 💖</div>
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div class="lovePage" id="lovePage">
+    <img src="image.jpg">
+    <div class="loveText">I love you momma!! 💋</div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let startScreen=document.getElementById("startScreen");
+let proposalBox=document.getElementById("proposalBox");
+let lovePage=document.getElementById("lovePage");
+let yesBtn=document.getElementById("yesBtn");
+let noBtn=document.getElementById("noBtn");
+let music=document.getElementById("bgMusic");
+
+/* Stars */
+for(let i=0;i<60;i++){
+    let star=document.createElement("div");
+    star.innerHTML="✨";
+    star.classList.add("star");
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    document.body.appendChild(star);
+}
+
+/* Clouds */
+for(let i=0;i<6;i++){
+    let cloud=document.createElement("div");
+    cloud.classList.add("cloud");
+    cloud.style.top=Math.random()*50+"vh";
+    cloud.style.animationDuration=(30+Math.random()*20)+"s";
+    document.body.appendChild(cloud);
+}
+
+/* Floating Hearts First Page */
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.classList.add("firstHeart");
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(heart);
+}
+
+/* Start */
+startScreen.addEventListener("click",function(){
+    music.currentTime=0;
+    music.play();
+    startScreen.style.display="none";
+    proposalBox.style.display="block";
+});
+
+/* NO Button */
+let noClickCount=0;
+let cuteLines=["Are you sure? 🥺","Really sure? 😢","Please baby? 💔",
+"I am crying 😭","My heart hurts 💔","You don't love me? 🥺",
+"Say yes please 💕","Enough, I am crying 😭",
+"Last chance baby 🥹"];
+
+noBtn.addEventListener("click",function(){
+    if(noClickCount<cuteLines.length){
+        noBtn.innerText=cuteLines[noClickCount];
+    }
+    noClickCount++;
+    let size=parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize=(size+4)+"px";
+});
+
+/* YES */
+yesBtn.addEventListener("click",function(){
+    proposalBox.style.opacity="0";
+    setTimeout(()=>{
+        proposalBox.style.display="none";
+        lovePage.classList.add("show");
+    },800);
+});
+
+</script>
+
+</body>
+</html>
